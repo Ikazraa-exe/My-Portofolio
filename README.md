@@ -1,21 +1,38 @@
-# Zacky Khelfa — Portfolio
+# Khelfa Arzakki Syukri Rohadi — Portfolio
 
-Personal portfolio website built with HTML, CSS, and JavaScript.
+Website portofolio pribadi yang menampilkan profil, keahlian, pengalaman kerja/magang, serta daftar proyek pengembangan web dan desain UI/UX.
 
-## Sections
-- Home / introduction
-- About me and skills
-- GitHub projects
-- UI/UX design projects (Figma)
-- Contact form
+## Halaman & Bagian
 
-## Add your Figma projects
-Find the `UI/UX Design — Figma` section in `index.html`. Duplicate a `.figma-card` block for each project, then replace the preview image path, title, description, and `YOUR_FIGMA_LINK_HERE`.
+- **Home**: Pengenalan singkat, ringkasan teknologi utama, dan tautan profil.
+- **Keahlian & Layanan**: Pengelompokan keahlian di bidang Web Development, UI/UX Design, Data Entry & Reporting, IT Support, serta kolaborasi tim.
+- **Tentang Saya**: Ringkasan latar belakang, riwayat pendidikan (D-III Teknologi Informasi — Politeknik 'Aisyiyah Pontianak), dan fokus pengerjaan proyek.
+- **Pengalaman Kerja & Magang**: Riwayat magang, studi independen, dan proyek lepas.
+- **Portofolio Proyek**:
+  - **Web Development**: Website Prodi Teknologi Informasi, Website Pengadilan Militer 1-05 Pontianak, 1UpFarm Gamification Web, dan Website Agenda & Surat-Menyurat (Laporan Tugas Akhir).
+  - **UI/UX Design (Figma)**: HESSA, Betafy, dan redesain antarmuka Pengadilan Militer Pontianak.
+- **Kontak**: Pengiriman pesan langsung ke email serta tautan ke GitHub dan LinkedIn.
 
-Place preview images in `img/figma/` (create the folder if needed). Three starter cards are included as placeholders.
+## Teknologi yang Digunakan
 
-## Run locally
-Open `index.html` in a browser or use a local development server.
+- **React** (`^19`)
+- **Vite** (`^8`)
+- **Tailwind CSS** (`^3`)
+- **Lucide React** (ikon antarmuka)
 
-## Deploy
-This static website can be deployed with GitHub Pages.
+## Menjalankan Secara Lokal
+
+```bash
+npm install
+npm run dev
+```
+
+Buka `http://localhost:5173/` di browser.
+
+## Build Produksi & Deploy (GitHub Pages)
+
+```bash
+npm run build
+```
+
+Repositori ini juga dilengkapi workflow GitHub Actions pada `.github/workflows/deploy.yml` untuk build otomatis ke GitHub Pages. Pastikan pada pengaturan repositori GitHub (**Settings → Pages → Source**) dipilih **GitHub Actions** agar versi terbaru langsung terpublikasi saat branch `main` diperbarui.

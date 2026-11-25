@@ -1,0 +1,202 @@
+import React, { useState, useEffect } from 'react';
+import { Menu, X, Sun, Moon, Mail } from 'lucide-react';
+import GithubIcon from './icons/GithubIcon';
+import { portfolioData } from '../data/portfolioData';
+
+const NAV_LINKS = [
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'keahlian', label: 'Keahlian', href: '#keahlian' },
+  { id: 'tentang', label: 'Tentang', href: '#tentang' },
+  { id: 'pengalaman', label: 'Pengalaman', href: '#pengalaman' },
+  { id: 'proyek', label: 'Proyek', href: '#proyek' },
+  { id: 'kontak', label: 'Kontak', href: '#kontak' },
+];
+
+export default function Navbar({ isDark, toggleDark }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState('home');
+  const { contacts } = portfolioData;
+
+  useEffect(() => {
+    const updateActiveSection = () => {
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      // Activate bottom section when user scrolls near the bottom of the page
+      if (scrollY + windowHeight >= docHeight - 60) {
+        setActiveId('kontak');
+        return;
+      }
+
+      const headerOffset = 140;
+      let current = 'home';
+
+      for (const link of NAV_LINKS) {
+        const el = document.getElementById(link.id);
+        if (el) {
+          const top = el.getBoundingClientRect().top + scrollY;
+          if (scrollY + headerOffset >= top) {
+            current = link.id;
+          }
+        }
+      }
+
+      setActiveId(current);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+    };
+  }, []);
+
+  const handleNavClick = (id) => {
+    setActiveId(id);
+    setMobileMenuOpen(false);
+  };
+
+  return (
+    <header className="sticky top-0 z-50 bg-[#eff6fb]/92 dark:bg-[#06111d]/92 backdrop-blur-md border-b border-[#cbe5f6] dark:border-brand-300/15 transition-colors duration-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+        {/* Header Text-Only Logo: IKAZRA (No Figma medical icon) */}
+        <a
+          href="#home"
+          onClick={() => handleNavClick('home')}
+          className="font-display font-extrabold text-xl sm:text-2xl tracking-wider text-[#0069ab] dark:text-brand-300 hover:text-[#0084d4] dark:hover:text-brand-200 transition-colors shrink-0"
+        >
+          IKAZRA
+        </a>
+
+        {/* Desktop Nav Links with Active Scroll-Spy */}
+        <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-7">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeId === link.id;
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={() => handleNavClick(link.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`text-[15px] relative py-1 transition-colors ${
+                  isActive
+                    ? 'font-extrabold text-[#0069ab] dark:text-brand-300'
+                    : 'font-semibold text-[#454545] dark:text-slate-300 hover:text-[#0084d4] dark:hover:text-brand-300'
+                }`}
+              >
+                <span>{link.label}</span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 -bottom-0.5 h-[2.5px] rounded-full bg-[#00a4f4] dark:bg-brand-300"
+                  />
+                )}
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Desktop Actions: Dark mode toggle to the left of GitHub + Gradient CTA */}
+        <div className="hidden md:flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={toggleDark}
+            className="w-10 h-10 rounded-xl border border-[#b8e3fc] dark:border-brand-300/30 bg-[#f7fbfe] dark:bg-[#0e243d] text-[#0069ab] dark:text-brand-300 hover:border-[#00a4f4] flex items-center justify-center transition-colors"
+            aria-label={isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+            title={isDark ? 'Mode Terang' : 'Mode Gelap'}
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <a
+            href={contacts.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-10 h-10 rounded-xl border border-[#b8e3fc] dark:border-brand-300/30 bg-[#f7fbfe] dark:bg-[#0e243d] text-[#0069ab] dark:text-brand-200 hover:border-[#00a4f4] flex items-center justify-center transition-colors"
+            aria-label="GitHub Profile"
+            title="GitHub: Ikazraa-exe"
+          >
+            <GithubIcon className="w-4 h-4" />
+          </a>
+
+          <a
+            href="#kontak"
+            onClick={() => handleNavClick('kontak')}
+            className="btn-gradient-brand px-5 py-2.5 rounded-[12px] text-[15px] font-bold inline-flex items-center gap-2"
+          >
+            <span>Hubungi Saya</span>
+          </a>
+        </div>
+
+        {/* Mobile Controls */}
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleDark}
+            className="w-11 h-11 rounded-xl border border-[#b8e3fc] dark:border-brand-300/30 bg-[#f7fbfe] dark:bg-[#0e243d] text-[#0069ab] dark:text-brand-300 flex items-center justify-center"
+            aria-label={isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="w-11 h-11 rounded-xl border border-[#b8e3fc] dark:border-brand-300/30 bg-[#f7fbfe] dark:bg-[#0e243d] text-[#0069ab] dark:text-white flex items-center justify-center"
+            aria-label="Toggle Menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-[#cbe5f6] dark:border-brand-300/15 bg-[#f7fbfe] dark:bg-[#091829] px-4 py-4 space-y-2 shadow-soft-card">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeId === link.id;
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={() => handleNavClick(link.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                  isActive
+                    ? 'bg-[#e1f1fc] dark:bg-[#0e243d] text-[#0069ab] dark:text-brand-300 font-extrabold'
+                    : 'text-[#3d3d3d] dark:text-slate-200 hover:bg-[#e1f1fc] dark:hover:bg-[#0e243d]'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+          <div className="pt-3 border-t border-[#d7e9f5] dark:border-brand-300/15 flex items-center gap-2.5">
+            <a
+              href={contacts.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 py-2.5 rounded-xl border border-[#b8e3fc] dark:border-brand-300/30 bg-[#eff6fb] dark:bg-[#0e243d] text-[#0069ab] dark:text-brand-200 text-xs font-bold flex items-center justify-center gap-2"
+            >
+              <GithubIcon className="w-4 h-4" />
+              <span>GitHub</span>
+            </a>
+            <a
+              href="#kontak"
+              onClick={() => handleNavClick('kontak')}
+              className="flex-1 btn-gradient-brand py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2"
+            >
+              <Mail className="w-4 h-4" />
+              <span>Kontak</span>
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --brand-accent-light: #0084d4;
+    --brand-accent-dark: #2cbeff;
+    --scrollbar-track: light-dark(#e5f2fa, #06111d);
+    --scrollbar-thumb: light-dark(#95ddff, #0069ab);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    accent-color: light-dark(var(--brand-accent-light), var(--brand-accent-dark));
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #eff6fb;
+    color: #3d3d3d;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark body {
+    background-color: #06111d;
+    color: #eff9ff;
+  }
+
+  ::selection {
+    background-color: #b6e6ff;
+    color: #042f4d;
+  }
+
+  html.dark ::selection {
+    background-color: #00a4f4;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  /* Soft Eye-Friendly Sky Hero Wash (No glaring #ffffff) */
+  .hero-wash {
+    background-image: linear-gradient(153deg, #e1f1fc 0%, #eff6fb 65%);
+  }
+
+  html.dark .hero-wash {
+    background-image: linear-gradient(153deg, #091d32 0%, #06111d 65%);
+  }
+
+  /* Signature Figma Gradient Headline Accent */
+  .text-gradient-brand {
+    background-image: linear-gradient(135deg, #0179b4 15%, #56c2f5 88%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  html.dark .text-gradient-brand {
+    background-image: linear-gradient(135deg, #75d4ff 15%, #2cbeff 88%);
+  }
+
+  /* Signature Figma Primary Gradient Button */
+  .btn-gradient-brand {
+    background-image: linear-gradient(116deg, #7ad3ff 0%, #008fd8 88%);
+    color: #ffffff;
+    box-shadow: -8px 8px 14px rgba(0, 0, 0, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  }
+
+  .btn-gradient-brand:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+    box-shadow: -4px 10px 20px rgba(0, 164, 244, 0.28);
+  }
+
+  .btn-gradient-brand:active {
+    transform: translateY(0);
+  }
+
+  /* Soft Cloud Light Card (Eye-friendly #f7fbfe -> #e9f5fc instead of glaring #ffffff) */
+  .card-medical {
+    background-image: radial-gradient(circle at 42% -10%, #f8fcff 32%, #e9f5fc 98%);
+    border: 2px solid #b8e3fc;
+    box-shadow: 3px 9px 22px 0px rgba(0, 90, 145, 0.06);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card-medical:hover {
+    border-color: #4ec6ff;
+    box-shadow: 3px 12px 28px 0px rgba(0, 164, 244, 0.12);
+  }
+
+  html.dark .card-medical {
+    background-image: radial-gradient(circle at 42% -10%, #0e243d 20%, #091829 98%);
+    border-color: rgba(117, 212, 255, 0.25);
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+  }
+
+  html.dark .card-medical:hover {
+    border-color: rgba(44, 190, 255, 0.65);
+    box-shadow: 0 14px 34px -8px rgba(0, 164, 244, 0.22);
+  }
+
+  /* Vibrant Blue Gradient Card (Figma UI/UX Showcase) */
+  .card-vibrant-blue {
+    background-image: radial-gradient(circle at 40% -10%, #35bdff 35%, #1ba4e8 69%, #008cd0 100%);
+    border: 2px solid #b8e3fc;
+    box-shadow: 3px 9px 22px 0px rgba(0, 140, 208, 0.18);
+  }
+
+  html.dark .card-vibrant-blue {
+    background-image: radial-gradient(circle at 40% -10%, #0084d4 20%, #0069ab 68%, #042f4d 100%);
+    border-color: rgba(117, 212, 255, 0.35);
+    box-shadow: 0 14px 36px -10px rgba(0, 164, 244, 0.28);
+  }
+
+  /* Experience Right Showcase Card */
+  .card-arch-sky {
+    background-image: radial-gradient(circle at 40% -10%, #f7fbfe 38%, #d7effc 98%);
+    border: 2px solid #b8e3fc;
+    box-shadow: 3px 9px 22px 0px rgba(0, 90, 145, 0.06);
+  }
+
+  html.dark .card-arch-sky {
+    background-image: radial-gradient(circle at 40% -10%, #0e243d 20%, #091829 98%);
+    border-color: rgba(117, 212, 255, 0.3);
+    box-shadow: 0 14px 34px -8px rgba(0, 164, 244, 0.22);
+  }
+}
