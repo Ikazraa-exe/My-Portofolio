@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, Mail } from 'lucide-react';
+import { Menu, X, Sun, Moon, Mail, FileDown } from 'lucide-react';
 import GithubIcon from './icons/GithubIcon';
 import { portfolioData } from '../data/portfolioData';
+import { downloadAtsCv } from '../utils/generateAtsCv';
 
 const NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
@@ -16,7 +17,24 @@ const NAV_LINKS = [
 export default function Navbar({ isDark, toggleDark }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('home');
+  const [isGeneratingCv, setIsGeneratingCv] = useState(false);
+  const [cvNotice, setCvNotice] = useState('');
   const { contacts } = portfolioData;
+
+  const handleDownloadCv = async () => {
+    if (isGeneratingCv) return;
+    setIsGeneratingCv(true);
+    setCvNotice('');
+    try {
+      await downloadAtsCv();
+      setCvNotice('CV ATS format PDF berhasil diunduh.');
+    } catch {
+      setCvNotice('Gagal membuat file CV ATS. Silakan coba lagi.');
+    } finally {
+      setIsGeneratingCv(false);
+      setTimeout(() => setCvNotice(''), 4000);
+    }
+  };
 
   useEffect(() => {
     const updateActiveSection = () => {
@@ -74,7 +92,7 @@ export default function Navbar({ isDark, toggleDark }) {
         </a>
 
         {/* Desktop Nav Links with Active Scroll-Spy */}
-        <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-5 xl:gap-7">
+        <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-4 xl:gap-6">
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
             return (
@@ -83,7 +101,7 @@ export default function Navbar({ isDark, toggleDark }) {
                 href={link.href}
                 onClick={() => handleNavClick(link.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`text-[15px] relative py-1 transition-colors ${
+                className={`text-sm xl:text-[15px] relative py-1 transition-colors ${
                   isActive
                     ? 'font-extrabold text-[#0069ab] dark:text-brand-300'
                     : 'font-semibold text-[#454545] dark:text-slate-300 hover:text-[#0084d4] dark:hover:text-brand-300'
@@ -101,8 +119,8 @@ export default function Navbar({ isDark, toggleDark }) {
           })}
         </nav>
 
-        {/* Desktop Actions: Dark mode toggle to the left of GitHub + Gradient CTA */}
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+        {/* Desktop Actions: Dark mode -> GitHub -> Download CV ATS -> Hubungi Saya */}
+        <div className="hidden md:flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={toggleDark}
@@ -124,10 +142,22 @@ export default function Navbar({ isDark, toggleDark }) {
             <GithubIcon className="w-4 h-4" />
           </a>
 
+          <button
+            type="button"
+            onClick={handleDownloadCv}
+            aria-disabled={isGeneratingCv}
+            aria-label={isGeneratingCv ? 'CV ATS sedang diproses' : 'CV ATS — Unduh CV format ATS (PDF)'}
+            title="Unduh CV ATS terbaru (PDF)"
+            className="h-10 px-3.5 rounded-xl border border-[#b8e3fc] dark:border-brand-300/30 bg-[#f7fbfe] dark:bg-[#0e243d] hover:border-[#00a4f4] text-[#0069ab] dark:text-brand-200 text-xs xl:text-[13px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+          >
+            <FileDown className="w-4 h-4 text-[#00a4f4] shrink-0" />
+            <span>{isGeneratingCv ? 'Membuat...' : 'CV ATS'}</span>
+          </button>
+
           <a
             href="#kontak"
             onClick={() => handleNavClick('kontak')}
-            className="btn-gradient-brand px-5 py-2.5 rounded-[12px] text-[15px] font-bold inline-flex items-center gap-2"
+            className="btn-gradient-brand px-4 xl:px-5 py-2.5 rounded-[12px] text-sm xl:text-[15px] font-bold inline-flex items-center gap-2 whitespace-nowrap"
           >
             <span>Hubungi Saya</span>
           </a>
@@ -177,27 +207,41 @@ export default function Navbar({ isDark, toggleDark }) {
               </a>
             );
           })}
-          <div className="pt-3 border-t border-[#d7e9f5] dark:border-brand-300/15 flex items-center gap-2.5">
+          <div className="pt-3 border-t border-[#d7e9f5] dark:border-brand-300/15 grid grid-cols-3 gap-2">
             <a
               href={contacts.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 py-2.5 rounded-xl border border-[#b8e3fc] dark:border-brand-300/30 bg-[#eff6fb] dark:bg-[#0e243d] text-[#0069ab] dark:text-brand-200 text-xs font-bold flex items-center justify-center gap-2"
+              className="py-2.5 px-2 rounded-xl border border-[#b8e3fc] dark:border-brand-300/30 bg-[#eff6fb] dark:bg-[#0e243d] text-[#0069ab] dark:text-brand-200 text-xs font-bold flex items-center justify-center gap-1.5"
             >
-              <GithubIcon className="w-4 h-4" />
+              <GithubIcon className="w-4 h-4 shrink-0" />
               <span>GitHub</span>
             </a>
+            <button
+              type="button"
+              onClick={handleDownloadCv}
+              aria-disabled={isGeneratingCv}
+              aria-label={isGeneratingCv ? 'CV ATS sedang diproses' : 'CV ATS — Unduh CV format ATS (PDF)'}
+              className="py-2.5 px-2 rounded-xl border border-[#b8e3fc] dark:border-brand-300/30 bg-[#eff6fb] dark:bg-[#0e243d] text-[#0069ab] dark:text-brand-200 text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap"
+            >
+              <FileDown className="w-4 h-4 text-[#00a4f4] shrink-0" />
+              <span>{isGeneratingCv ? 'Membuat...' : 'CV ATS'}</span>
+            </button>
             <a
               href="#kontak"
               onClick={() => handleNavClick('kontak')}
-              className="flex-1 btn-gradient-brand py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2"
+              className="btn-gradient-brand py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5"
             >
-              <Mail className="w-4 h-4" />
+              <Mail className="w-4 h-4 shrink-0" />
               <span>Kontak</span>
             </a>
           </div>
         </div>
       )}
+
+      <div className="sr-only" aria-live="polite">
+        {cvNotice}
+      </div>
     </header>
   );
 }

@@ -13,6 +13,7 @@ Website portofolio pribadi yang menampilkan profil, keahlian, pengalaman kerja/m
   - **UI/UX Design (Figma)**: HESSA, Betafy, dan redesain antarmuka Pengadilan Militer Pontianak.
 - **Sertifikat & Lisensi**: Daftar sertifikat kompetensi (Dicoding Indonesia, Dicoding × AWS termasuk Dasar Cloud & Gen AI di AWS serta Spec-Driven Development dengan Kiro, Kampus Merdeka MSIB, Infinite Learning, dan Pengadilan Militer I-05 Pontianak) lengkap dengan pratinjau detail dan tautan verifikasi.
 - **Kontak**: Pengiriman pesan langsung ke email serta tautan ke GitHub dan LinkedIn.
+- **Unduh CV ATS**: Fitur ekspor CV ATS otomatis dalam format PDF (teks terstruktur satu kolom) langsung dari navbar sesuai data terbaru pada portofolio.
 
 ## Teknologi yang Digunakan
 
@@ -20,6 +21,7 @@ Website portofolio pribadi yang menampilkan profil, keahlian, pengalaman kerja/m
 - **Vite** (`^8`)
 - **Tailwind CSS** (`^3`)
 - **Lucide React** (ikon antarmuka)
+- **jsPDF** (pembuatan dokumen CV ATS PDF di sisi klien)
 
 ## Menjalankan Secara Lokal
 

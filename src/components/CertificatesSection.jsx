@@ -202,37 +202,29 @@ export default function CertificatesSection() {
                   <p className="text-xs font-semibold text-[#5d5d5d] dark:text-slate-400">
                     {cert.issuedDate}
                   </p>
-                  <p className="text-xs sm:text-sm font-medium text-[#5d5d5d] dark:text-slate-300 leading-relaxed">
-                    {cert.summary}
-                  </p>
                 </div>
 
-                {/* Credential ID + Tags */}
-                <div className="space-y-2.5">
-                  <div className="text-[11px] font-mono font-semibold text-[#4f4f4f] dark:text-slate-300 bg-[#e2f2fc]/80 dark:bg-[#06111d]/80 border border-[#cde5f5] dark:border-brand-300/20 rounded-lg px-2.5 py-1.5 truncate">
-                    ID: {cert.credentialId}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {cert.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#e2f2fc] dark:bg-[#06111d] border border-[#b6e6ff] dark:border-brand-300/20 text-[#0069ab] dark:text-brand-200"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                {/* Compact Skill / Topic Tags */}
+                <div className="flex flex-wrap gap-1.5">
+                  {cert.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#e2f2fc] dark:bg-[#06111d] border border-[#b6e6ff] dark:border-brand-300/20 text-[#0069ab] dark:text-brand-200"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
 
-              {/* Action Row */}
-              <div className="pt-3 border-t border-[#cbe5f6] dark:border-brand-300/15 flex items-center justify-between gap-2">
+              {/* Action Row (Single-line button + Right-aligned caption) */}
+              <div className="pt-3 border-t border-[#cbe5f6] dark:border-brand-300/15 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => openModal(cert)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] border border-[#b8e3fc] dark:border-brand-300/30 bg-[#f7fbfe] dark:bg-[#06111d] hover:border-[#00a4f4] text-[#0069ab] dark:text-brand-200 text-xs font-bold transition-colors"
+                  className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] border border-[#b8e3fc] dark:border-brand-300/30 bg-[#f7fbfe] dark:bg-[#06111d] hover:border-[#00a4f4] text-[#0069ab] dark:text-brand-200 text-xs font-bold transition-colors"
                 >
-                  <Eye className="w-3.5 h-3.5 text-[#00a4f4]" />
+                  <Eye className="w-3.5 h-3.5 text-[#00a4f4] shrink-0" />
                   <span>Lihat Detail</span>
                 </button>
 
@@ -241,13 +233,13 @@ export default function CertificatesSection() {
                     href={cert.verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-[#00a4f4] hover:bg-[#0084d4] text-white text-xs font-bold transition-colors"
+                    className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-[#00a4f4] hover:bg-[#0084d4] text-white text-xs font-bold transition-colors"
                   >
                     <span>Verifikasi</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   </a>
                 ) : (
-                  <span className="text-[11px] font-semibold text-[#5d5d5d] dark:text-slate-400">
+                  <span className="text-[11px] font-semibold text-[#5d5d5d] dark:text-slate-400 text-right leading-tight">
                     {cert.validUntil}
                   </span>
                 )}
@@ -301,6 +293,25 @@ export default function CertificatesSection() {
                 height={selectedCert.imageHeight}
                 className="w-full h-auto block"
               />
+            </div>
+
+            {/* Full Certificate Description & Tags */}
+            <div className="space-y-3">
+              <p className="text-sm font-medium text-[#4f4f4f] dark:text-slate-200 leading-relaxed">
+                {selectedCert.summary}
+              </p>
+              {selectedCert.tags?.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {selectedCert.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#e2f2fc] dark:bg-[#06111d] border border-[#b6e6ff] dark:border-brand-300/20 text-[#0069ab] dark:text-brand-200"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Structured Credential Info Grid */}
