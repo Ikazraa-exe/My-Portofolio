@@ -92,8 +92,8 @@ export async function buildAtsCvDoc() {
     }
   };
 
-  const drawSectionHeading = (title) => {
-    ensureSpace(14);
+  const drawSectionHeading = (title, minTotalSpace = 14) => {
+    ensureSpace(minTotalSpace);
     y += 3;
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10.5);
@@ -237,8 +237,9 @@ export async function buildAtsCvDoc() {
   }
 
   // 6. Selected Projects
-  drawSectionHeading('Selected Projects');
+  drawSectionHeading('Selected Projects', 36);
   for (const proj of webProjects) {
+    ensureSpace(24);
     drawEntryHeader(`${proj.title} (${proj.subtitle})`, proj.period, 9.6);
     drawBullet(proj.description);
     const metaParts = [`Stack: ${proj.tags.join(', ')}`];
@@ -288,14 +289,14 @@ export async function buildAtsCvDoc() {
     doc.setFontSize(8);
     doc.setTextColor(100, 116, 139);
     doc.text(
-      `CV ATS - ${sanitizePdfText(profile.fullName)} | Page ${p} of ${totalPages}`,
+      `CV - ${sanitizePdfText(profile.fullName)} | Page ${p} of ${totalPages}`,
       pageWidth / 2,
       pageHeight - 8,
       { align: 'center' }
     );
   }
 
-  const safeFileName = `CV-ATS-${sanitizePdfText(profile.fullName).replace(/\s+/g, '-')}.pdf`;
+  const safeFileName = `CV-${sanitizePdfText(profile.fullName).replace(/\s+/g, '-')}.pdf`;
   return { doc, fileName: safeFileName };
 }
 

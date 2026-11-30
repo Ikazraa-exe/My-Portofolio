@@ -24,7 +24,7 @@ export const portfolioData = {
       degree: "D-III Teknologi Informasi",
       period: "2022 — 2025",
       honor: "IPK 3.93",
-      description: "Mempelajari rekayasa perangkat lunak, pemrograman web, basis data, perancangan UI/UX, dan infrastruktur IT.",
+      description: "Mata kuliah relevan (Nilai A): Pemrograman Website, Pemrograman Berorientasi Objek, Pemrograman Mobile, Basis Data & Manajemen Basis Data, Interaksi Manusia dan Komputer, serta Manajemen Proyek TI. Tugas Akhir: Rancang Bangun Sistem Manajemen Agenda Berbasis Laravel.",
     }
   ],
 

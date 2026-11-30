@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, Mail, FileDown } from 'lucide-react';
+import { Menu, X, Sun, Moon, Mail, Download } from 'lucide-react';
 import GithubIcon from './icons/GithubIcon';
 import { portfolioData } from '../data/portfolioData';
 import { downloadAtsCv } from '../utils/generateAtsCv';
@@ -27,9 +27,9 @@ export default function Navbar({ isDark, toggleDark }) {
     setCvNotice('');
     try {
       await downloadAtsCv();
-      setCvNotice('CV ATS format PDF berhasil diunduh.');
+      setCvNotice('CV PDF berhasil diunduh.');
     } catch {
-      setCvNotice('Gagal membuat file CV ATS. Silakan coba lagi.');
+      setCvNotice('Gagal membuat file CV. Silakan coba lagi.');
     } finally {
       setIsGeneratingCv(false);
       setTimeout(() => setCvNotice(''), 4000);
@@ -142,17 +142,23 @@ export default function Navbar({ isDark, toggleDark }) {
             <GithubIcon className="w-4 h-4" />
           </a>
 
-          <button
-            type="button"
-            onClick={handleDownloadCv}
-            aria-disabled={isGeneratingCv}
-            aria-label={isGeneratingCv ? 'CV ATS sedang diproses' : 'CV ATS — Unduh CV format ATS (PDF)'}
-            title="Unduh CV ATS terbaru (PDF)"
-            className="h-10 px-3.5 rounded-xl border border-[#b8e3fc] dark:border-brand-300/30 bg-[#f7fbfe] dark:bg-[#0e243d] hover:border-[#00a4f4] text-[#0069ab] dark:text-brand-200 text-xs xl:text-[13px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
-          >
-            <FileDown className="w-4 h-4 text-[#00a4f4] shrink-0" />
-            <span>{isGeneratingCv ? 'Membuat...' : 'CV ATS'}</span>
-          </button>
+          <div className="relative group">
+            <button
+              type="button"
+              onClick={handleDownloadCv}
+              aria-disabled={isGeneratingCv}
+              aria-label={isGeneratingCv ? 'Mengunduh CV' : 'Download CV'}
+              className="w-10 h-10 rounded-xl border border-[#b8e3fc] dark:border-brand-300/30 bg-[#f7fbfe] dark:bg-[#0e243d] text-[#0069ab] dark:text-brand-200 hover:border-[#00a4f4] flex items-center justify-center transition-colors"
+            >
+              <Download className={`w-4 h-4 ${isGeneratingCv ? 'animate-pulse text-[#00a4f4]' : ''}`} />
+            </button>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 top-full mt-2 px-2.5 py-1 rounded-lg bg-[#042f4d] dark:bg-[#0e243d] border border-[#0084d4]/40 text-white text-[11px] font-bold whitespace-nowrap shadow-soft-card z-50"
+            >
+              {isGeneratingCv ? 'Mengunduh...' : 'Download CV'}
+            </span>
+          </div>
 
           <a
             href="#kontak"
@@ -221,11 +227,11 @@ export default function Navbar({ isDark, toggleDark }) {
               type="button"
               onClick={handleDownloadCv}
               aria-disabled={isGeneratingCv}
-              aria-label={isGeneratingCv ? 'CV ATS sedang diproses' : 'CV ATS — Unduh CV format ATS (PDF)'}
+              aria-label={isGeneratingCv ? 'Mengunduh CV' : 'Download CV'}
               className="py-2.5 px-2 rounded-xl border border-[#b8e3fc] dark:border-brand-300/30 bg-[#eff6fb] dark:bg-[#0e243d] text-[#0069ab] dark:text-brand-200 text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap"
             >
-              <FileDown className="w-4 h-4 text-[#00a4f4] shrink-0" />
-              <span>{isGeneratingCv ? 'Membuat...' : 'CV ATS'}</span>
+              <Download className="w-4 h-4 text-[#00a4f4] shrink-0" />
+              <span>{isGeneratingCv ? 'Membuat...' : 'Download CV'}</span>
             </button>
             <a
               href="#kontak"
