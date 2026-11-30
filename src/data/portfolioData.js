@@ -7,7 +7,7 @@ export const portfolioData = {
     favicon: "./img/zfav.png",
     primaryRole: "Full Stack Developer & UI/UX Designer",
     roles: ["Web Development", "UI/UX Design", "Data & IT Support"],
-    summary: `Lulusan D-III Teknologi Informasi dari Politeknik 'Aisyiyah Pontianak dengan pengalaman dalam pengembangan web, perancangan antarmuka UI/UX, dukungan teknis IT support, serta administrasi data. Terbiasa bekerja dengan Laravel, PHP, MySQL, Figma, HTML, CSS, JavaScript, React, hingga Microsoft Excel dan Google Sheets melalui proyek magang, freelance, program Studi Independen Bersertifikat di Infinite Learning, serta pembuatan website agenda dan surat-menyurat untuk laporan tugas akhir.`,
+    summary: `Lulusan D-III Teknologi Informasi dari Politeknik 'Aisyiyah Pontianak dengan pengalaman dalam pengembangan web, perancangan antarmuka UI/UX, dukungan teknis IT support, serta administrasi data. Terbiasa bekerja dengan Laravel, PHP, MySQL, Figma, HTML, CSS, JavaScript, React, hingga Microsoft Excel dan Google Sheets melalui proyek magang, freelance, program Studi Independen Bersertifikat di Infinite Learning, serta pembuatan website agenda dan surat-menyurat untuk laporan tugas akhir. Dalam pengembangan perangkat lunak, saya juga terbiasa menggunakan AI Assistance untuk membantu proses coding—mulai dari perancangan spesifikasi terstruktur, eksplorasi solusi, hingga peninjauan kualitas kode.`,
   },
 
   contacts: {
@@ -158,7 +158,7 @@ export const portfolioData = {
     {
       category: "Web Development",
       description: "Membangun website dan aplikasi web yang fungsional, terstruktur, dan responsif.",
-      tags: ["PHP", "Laravel", "MySQL", "JavaScript", "React", "Blade", "HTML5", "CSS3", "Bootstrap", "Tailwind CSS"]
+      tags: ["PHP", "Laravel", "MySQL", "JavaScript", "React", "Blade", "HTML5", "CSS3", "Bootstrap", "Tailwind CSS", "Responsive UI"]
     },
     {
       category: "UI/UX Design",
@@ -166,13 +166,42 @@ export const portfolioData = {
       tags: ["Figma", "Wireframing", "Interactive Prototyping", "UI Design", "Design System", "User Flow"]
     },
     {
-      category: "Data & IT Support",
+      category: "Data Entry & IT Support",
       description: "Pengolahan data administratif, pelaporan berkala, dan penanganan kebutuhan teknis IT.",
-      tags: ["Microsoft Excel", "Google Sheets", "Data Entry", "Reporting PDF", "IT Support", "Troubleshooting"]
+      tags: ["Microsoft Excel", "Google Sheets", "Data Entry", "Reporting PDF", "IT Support", "Troubleshooting", "CMS Admin"]
+    },
+    {
+      category: "AI Assistance & Workflow",
+      description: "Terbiasa menggunakan AI Assistance untuk membantu proses coding, penyusunan spesifikasi, serta kolaborasi Git.",
+      tags: ["AI Assistance", "Spec-Driven Dev", "Prompt Engineering", "AWS Cloud", "Gen AI", "Git", "GitHub"]
     }
   ],
 
   certificates: [
+    {
+      id: "cert-dicoding-aws-cloud",
+      category: "dicoding",
+      title: "Belajar Dasar Cloud dan Gen AI di AWS",
+      issuer: "Dicoding Indonesia × AWS",
+      issuedDate: "30 November 2026",
+      validUntil: "Berlaku hingga 30 November 2029",
+      periodShort: "30 Nov 2026",
+      credentialId: "07Z6QJVMRZQR",
+      duration: "13 Jam",
+      badge: "Terbaru • 2026",
+      image: "./img/certificates/cert-dicoding-aws-cloud.webp",
+      imageWidth: 1400,
+      imageHeight: 990,
+      verifyUrl: "https://www.dicoding.com/certificates/07Z6QJVMRZQR",
+      summary: "Memahami layanan dasar komputasi cloud AWS, infrastruktur global, keamanan, tata kelola biaya, serta konsep AI dan Generative AI di AWS.",
+      syllabus: [
+        "Pengantar & Komputasi Cloud AWS: Konsep layanan on-demand, skema pay-as-you-go, Amazon EC2, Elastic Load Balancing, Amazon SNS, dan Amazon SQS.",
+        "Infrastruktur Global, Jaringan & Keamanan: Availability Zone, Amazon CloudFront, arsitektur jaringan publik/privat, Shared Responsibility Model, MFA, dan AWS IAM.",
+        "Penyimpanan, Database & Tata Kelola Cloud: Amazon EBS, S3, EFS, DynamoDB, pemantauan dengan CloudWatch, serta AWS Well-Architected Framework.",
+        "Dukungan AI & Generative AI dari AWS: Eksplorasi konsep dasar AI, machine learning, dan layanan Generative AI pada ekosistem AWS (3 jam)."
+      ],
+      tags: ["AWS Cloud", "Gen AI", "Cloud Practitioner", "13 Jam"]
+    },
     {
       id: "cert-dicoding-solid",
       category: "dicoding",
@@ -183,7 +212,7 @@ export const portfolioData = {
       periodShort: "30 Nov 2026",
       credentialId: "JLX1K5L7JP72",
       duration: "15 Jam",
-      badge: "Terbaru • 2026",
+      badge: "Clean Code • 2026",
       image: "./img/certificates/cert-dicoding-solid.webp",
       imageWidth: 1400,
       imageHeight: 990,

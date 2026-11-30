@@ -5,7 +5,7 @@ import { portfolioData } from '../data/portfolioData';
 export default function HeroSection() {
   const { profile, contacts } = portfolioData;
 
-  const techLogos = ['Laravel', 'React', 'PHP', 'MySQL', 'Tailwind', 'Figma'];
+  const techLogos = ['Laravel', 'React', 'PHP', 'MySQL', 'Tailwind', 'Figma', 'AI Assistance'];
 
   return (
     <section id="home" className="hero-wash relative overflow-hidden pt-10 pb-12 sm:pt-14 sm:pb-16">
@@ -40,12 +40,16 @@ export default function HeroSection() {
               Berpengalaman merancang antarmuka modern di{' '}
               <strong className="text-[#0084d4] dark:text-brand-300 font-bold">
                 Figma
-              </strong>{' '}
-              serta mengembangkan aplikasi berbasis{' '}
+              </strong>
+              , mengembangkan aplikasi web responsif berbasis{' '}
               <strong className="text-[#0084d4] dark:text-brand-300 font-bold">
                 Laravel, PHP, MySQL, dan React
+              </strong>
+              , serta terbiasa memanfaatkan{' '}
+              <strong className="text-[#0084d4] dark:text-brand-300 font-bold">
+                AI Assistance
               </strong>{' '}
-              yang responsif di berbagai perangkat.
+              dalam alur kerja coding agar pengembangan fitur lebih terstruktur.
             </p>
 
             {/* Primary CTA Row */}

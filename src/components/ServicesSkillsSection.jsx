@@ -1,5 +1,5 @@
 import React from 'react';
-import { Code2, Palette, FileSpreadsheet, ShieldCheck, GitBranch } from 'lucide-react';
+import { Code2, Palette, FileSpreadsheet, ShieldCheck, Sparkles } from 'lucide-react';
 
 // Brand colors for each skill tag on hover
 const SKILL_HOVER_STYLES = {
@@ -29,6 +29,11 @@ const SKILL_HOVER_STYLES = {
   "GitHub": "hover:bg-[#24292F] hover:text-white hover:border-black",
   "Responsive UI": "hover:bg-[#0084d4] hover:text-white hover:border-[#0069ab]",
   "CMS Admin": "hover:bg-[#0069ab] hover:text-white hover:border-[#042f4d]",
+  "AI Assistance": "hover:bg-[#0084d4] hover:text-white hover:border-[#0069ab]",
+  "Spec-Driven Dev": "hover:bg-indigo-600 hover:text-white hover:border-indigo-800",
+  "Prompt Engineering": "hover:bg-teal-600 hover:text-white hover:border-teal-800",
+  "AWS Cloud": "hover:bg-[#FF9900] hover:text-slate-950 hover:border-[#C77700]",
+  "Gen AI": "hover:bg-purple-600 hover:text-white hover:border-purple-800",
 };
 
 export default function ServicesSkillsSection() {
@@ -38,7 +43,7 @@ export default function ServicesSkillsSection() {
       icon: Code2,
       spanClass: 'lg:col-span-7',
       desc: 'Membangun website profil instansi, sistem administrasi berbasis CMS, hingga aplikasi web full stack yang aman, responsif, dan terstruktur dengan baik.',
-      tags: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'React', 'Blade', 'HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS'],
+      tags: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'React', 'Blade', 'HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS', 'Responsive UI'],
     },
     {
       title: 'UI/UX Design',
@@ -63,10 +68,10 @@ export default function ServicesSkillsSection() {
       tags: ['IT Support', 'Troubleshooting', 'CMS Admin'],
     },
     {
-      title: 'Workflow & Collaboration',
-      icon: GitBranch,
-      desc: 'Terbiasa berkolaborasi dalam tim lintas disiplin menggunakan version control Git & alur sprint yang teratur.',
-      tags: ['Git', 'GitHub', 'Responsive UI'],
+      title: 'AI Assistance & Workflow',
+      icon: Sparkles,
+      desc: 'Terbiasa menggunakan AI Assistance untuk membantu proses coding—mulai dari penyusunan spesifikasi (Spec-Driven Development), eksplorasi solusi, hingga review kode—bersama alur kolaborasi Git & GitHub.',
+      tags: ['AI Assistance', 'Spec-Driven Dev', 'Prompt Engineering', 'AWS Cloud', 'Gen AI', 'Git', 'GitHub'],
     },
   ];
 
@@ -115,7 +120,7 @@ export default function ServicesSkillsSection() {
             utama
           </h2>
           <p className="text-sm sm:text-base font-medium text-[#5d5d5d] dark:text-slate-400">
-            Kombinasi keahlian teknis pengembangan web, desain antarmuka Figma, dan pengolahan data administratif.
+            Kombinasi keahlian teknis pengembangan web, desain antarmuka Figma, pemanfaatan AI Assistance dalam coding, serta pengolahan data administratif.
           </p>
         </div>
 

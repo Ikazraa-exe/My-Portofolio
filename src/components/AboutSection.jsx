@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, ArrowRight, Code2, Palette, Database } from 'lucide-react';
+import { GraduationCap, ArrowRight, Code2, Palette, Database, Sparkles } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 export default function AboutSection() {
@@ -15,6 +15,11 @@ export default function AboutSection() {
       icon: Palette,
       title: 'Antarmuka Berbasis Figma',
       text: 'Menyusun wireframe, tata letak responsif, dan prototipe interaktif sebelum tahap implementasi kode.',
+    },
+    {
+      icon: Sparkles,
+      title: 'Alur Kerja dengan AI Assistance',
+      text: 'Terbiasa memanfaatkan AI Assistance saat coding — mulai dari perancangan spesifikasi terstruktur, eksplorasi solusi, hingga peninjauan kualitas kode.',
     },
     {
       icon: Database,
@@ -82,21 +87,21 @@ export default function AboutSection() {
             </div>
 
             {/* Right Key Working Pillars (Clean balanced visual panel replacing duplicate portrait) */}
-            <div className="lg:col-span-5 space-y-3.5">
+            <div className="lg:col-span-5 space-y-3">
               {focusPoints.map((pt) => {
                 const Icon = pt.icon;
                 return (
                   <div
                     key={pt.title}
-                    className="p-4 sm:p-5 rounded-[18px] bg-[#f7fbfe] dark:bg-[#06111d]/70 border border-[#c5e5f9] dark:border-brand-300/20 flex items-start gap-3.5"
+                    className="p-4 rounded-[18px] bg-[#f7fbfe] dark:bg-[#06111d]/70 border border-[#c5e5f9] dark:border-brand-300/20 flex items-start gap-3.5"
                   >
                     <span className="w-10 h-10 rounded-xl bg-[#e2f2fc] dark:bg-[#0e243d] border border-[#b6e6ff] dark:border-brand-300/25 flex items-center justify-center text-[#0084d4] dark:text-brand-300 shrink-0">
                       <Icon className="w-5 h-5" />
                     </span>
                     <div>
-                      <h4 className="font-bold text-sm sm:text-base text-[#0069ab] dark:text-brand-300">
+                      <h3 className="font-bold text-sm sm:text-base text-[#0069ab] dark:text-brand-300">
                         {pt.title}
-                      </h4>
+                      </h3>
                       <p className="text-xs sm:text-sm font-medium text-[#5d5d5d] dark:text-slate-300 leading-relaxed mt-0.5">
                         {pt.text}
                       </p>
