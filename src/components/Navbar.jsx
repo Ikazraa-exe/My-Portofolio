@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { id: 'tentang', label: 'Tentang', href: '#tentang' },
   { id: 'pengalaman', label: 'Pengalaman', href: '#pengalaman' },
   { id: 'proyek', label: 'Proyek', href: '#proyek' },
+  { id: 'sertifikat', label: 'Sertifikat', href: '#sertifikat' },
   { id: 'kontak', label: 'Kontak', href: '#kontak' },
 ];
 
@@ -73,7 +74,7 @@ export default function Navbar({ isDark, toggleDark }) {
         </a>
 
         {/* Desktop Nav Links with Active Scroll-Spy */}
-        <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-5 xl:gap-7">
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
             return (

@@ -11,6 +11,7 @@ Website portofolio pribadi yang menampilkan profil, keahlian, pengalaman kerja/m
 - **Portofolio Proyek**:
   - **Web Development**: Website Prodi Teknologi Informasi, Website Pengadilan Militer 1-05 Pontianak, 1UpFarm Gamification Web, dan Website Agenda & Surat-Menyurat (Laporan Tugas Akhir).
   - **UI/UX Design (Figma)**: HESSA, Betafy, dan redesain antarmuka Pengadilan Militer Pontianak.
+- **Sertifikat & Lisensi**: Daftar sertifikat kompetensi (Dicoding Indonesia, Dicoding × AWS, Kampus Merdeka MSIB, Infinite Learning, dan Pengadilan Militer I-05 Pontianak) lengkap dengan pratinjau detail dan tautan verifikasi.
 - **Kontak**: Pengiriman pesan langsung ke email serta tautan ke GitHub dan LinkedIn.
 
 ## Teknologi yang Digunakan

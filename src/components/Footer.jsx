@@ -37,6 +37,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm font-medium text-[#4f4f4f] dark:text-slate-300">
               <li><a href="#proyek" className="hover:text-[#0069ab] dark:hover:text-brand-200 transition-colors">Web Development</a></li>
               <li><a href="#proyek" className="hover:text-[#0069ab] dark:hover:text-brand-200 transition-colors">UI/UX Figma</a></li>
+              <li><a href="#sertifikat" className="hover:text-[#0069ab] dark:hover:text-brand-200 transition-colors">Sertifikat &amp; Lisensi</a></li>
               <li><a href="#kontak" className="hover:text-[#0069ab] dark:hover:text-brand-200 transition-colors">Hubungi Saya</a></li>
             </ul>
           </div>

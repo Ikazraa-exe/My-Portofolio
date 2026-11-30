@@ -49,6 +49,18 @@
     background-color: #00a4f4;
     color: #ffffff;
   }
+
+  /* Native <dialog> modal scroll containment (prevents background scroll chaining) */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgba(4, 47, 77, 0.65);
+    backdrop-filter: blur(4px);
+  }
 }
 
 @layer components {

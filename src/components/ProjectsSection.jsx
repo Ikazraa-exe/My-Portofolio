@@ -5,14 +5,14 @@ import FigmaIcon from './icons/FigmaIcon';
 import { portfolioData } from '../data/portfolioData';
 
 export default function ProjectsSection() {
-  const { webProjects, figmaProjects } = portfolioData;
+  const { webProjects, figmaProjects, experience, certificates } = portfolioData;
   const [activeTab, setActiveTab] = useState('all'); // 'all' | 'web' | 'figma'
 
   const stats = [
     { value: `${webProjects.length}+`, label: 'Proyek Web Development' },
     { value: `${figmaProjects.length}`, label: 'Eksplorasi UI/UX Figma' },
-    { value: '4', label: 'Pengalaman Kerja & Magang' },
-    { value: '1', label: 'Best Project Award' },
+    { value: `${experience.length}`, label: 'Pengalaman Kerja & Magang' },
+    { value: `${certificates.length}`, label: 'Sertifikat & Lisensi' },
   ];
 
   return (

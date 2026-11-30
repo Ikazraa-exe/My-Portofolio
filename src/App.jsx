@@ -5,6 +5,7 @@ import ServicesSkillsSection from './components/ServicesSkillsSection';
 import AboutSection from './components/AboutSection';
 import ExperienceSection from './components/ExperienceSection';
 import ProjectsSection from './components/ProjectsSection';
+import CertificatesSection from './components/CertificatesSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 
@@ -77,6 +78,7 @@ export default function App() {
         <AboutSection />
         <ExperienceSection />
         <ProjectsSection />
+        <CertificatesSection />
         <ContactSection />
       </main>
       <Footer />

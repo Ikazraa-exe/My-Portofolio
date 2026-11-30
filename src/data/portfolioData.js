@@ -170,5 +170,155 @@ export const portfolioData = {
       description: "Pengolahan data administratif, pelaporan berkala, dan penanganan kebutuhan teknis IT.",
       tags: ["Microsoft Excel", "Google Sheets", "Data Entry", "Reporting PDF", "IT Support", "Troubleshooting"]
     }
+  ],
+
+  certificates: [
+    {
+      id: "cert-dicoding-solid",
+      category: "dicoding",
+      title: "Belajar Prinsip Pemrograman SOLID",
+      issuer: "Dicoding Indonesia",
+      issuedDate: "30 November 2026",
+      validUntil: "Berlaku hingga 30 November 2029",
+      periodShort: "30 Nov 2026",
+      credentialId: "JLX1K5L7JP72",
+      duration: "15 Jam",
+      badge: "Terbaru • 2026",
+      image: "./img/certificates/cert-dicoding-solid.webp",
+      imageWidth: 1400,
+      imageHeight: 990,
+      verifyUrl: "https://www.dicoding.com/certificates/JLX1K5L7JP72",
+      summary: "Menulis kode terstruktur dengan paradigma Object-Oriented Programming (OOP) dan kelima prinsip SOLID sesuai standar industri.",
+      syllabus: [
+        "Object-Oriented Programming (OOP): Inheritance, Encapsulation, Abstraction, dan Polymorphism (2 jam 50 menit).",
+        "Relasi pada OOP: Association, Aggregation, Composition, Dependency, Generalization, Specialization, dan Implementation (2 jam 20 menit).",
+        "Software Design Principle: Menghindari desain kode buruk seperti rigidity, fragility, dan immobility (50 menit).",
+        "Prinsip S.O.L.I.D: Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, dan Dependency Inversion (6 jam 30 menit)."
+      ],
+      tags: ["OOP", "SOLID", "Clean Design", "15 Jam"]
+    },
+    {
+      id: "cert-dicoding-kiro",
+      category: "dicoding",
+      title: "Spec-Driven Development dengan Kiro",
+      issuer: "Dicoding Indonesia × AWS",
+      issuedDate: "23 November 2026",
+      validUntil: "Berlaku hingga 23 November 2029",
+      periodShort: "23 Nov 2026",
+      credentialId: "1RXYDER7MXVM",
+      duration: "10 Jam",
+      badge: "AI Workflow • 2026",
+      image: "./img/certificates/cert-dicoding-kiro.webp",
+      imageWidth: 1400,
+      imageHeight: 990,
+      verifyUrl: "https://www.dicoding.com/certificates/1RXYDER7MXVM",
+      summary: "Menerapkan siklus Spec-Driven Development (Requirements, Design, hingga Implementasi Task) dengan bantuan Kiro untuk pengembangan fitur yang terdokumentasi.",
+      syllabus: [
+        "Pengenalan Spec-Driven Development dan Kiro: Paradigma SDD sebagai alur kerja terstruktur serta persiapan lingkungan Kiro (1,5 Jam).",
+        "Perancangan Spesifikasi Aplikasi: Menyusun dokumen spesifikasi yang jelas dan Prompt Engineering untuk SDD (2 Jam).",
+        "Pengembangan Aplikasi Menggunakan Kiro: Membangun aplikasi web secara bertahap dan melakukan iterasi perbaikan berbasis feedback (2 Jam).",
+        "Praktik Terbaik & Menjaga Kualitas Kode: Konsistensi arsitektur, teknik review kode otomatis, serta menjaga kebersihan source code (1 Jam)."
+      ],
+      tags: ["SDD", "Kiro", "AWS", "AI-Assisted", "10 Jam"]
+    },
+    {
+      id: "cert-infinite-best-project",
+      category: "internship",
+      title: "Best Project — Web Development (1UpFarm)",
+      issuer: "Infinite Learning × Kampus Merdeka MSIB",
+      issuedDate: "31 Desember 2024",
+      validUntil: "MSIB Batch 7 • Tim Cangkul Titik Koma",
+      periodShort: "Des 2024",
+      credentialId: "160/IL-SIB/BEST-MASPP/VI/2024",
+      badge: "Best Project",
+      image: "./img/certificates/cert-infinite-best-project.webp",
+      imageWidth: 1400,
+      imageHeight: 989,
+      summary: "Penghargaan proyek terbaik atas kontribusi sebagai Hacker pada pengembangan platform 1UpFarm bersama tim Mobile Development.",
+      syllabus: [
+        "Berperan sebagai Hacker (Developer) dalam kelompok Cangkul Titik Koma.",
+        "Berkolaborasi lintas divisi dengan tim Mobile Development dalam menyelesaikan aplikasi 1UpFarm.",
+        "Meraih predikat Best Project pada program Studi Independen Web Development Batch 7."
+      ],
+      tags: ["Best Project", "1UpFarm", "Hacker", "MSIB 7"]
+    },
+    {
+      id: "cert-infinite-internship",
+      category: "internship",
+      title: "Certificate of Internship — Web Development Batch 7",
+      issuer: "Infinite Learning",
+      issuedDate: "31 Desember 2024",
+      validUntil: "6 September — 31 Desember 2024",
+      periodShort: "Sep — Des 2024",
+      credentialId: "4583/IL-SIB/XII/2024",
+      image: "./img/certificates/cert-infinite-internship.webp",
+      imageWidth: 1400,
+      imageHeight: 989,
+      summary: "Menuntaskan program magang / studi independen Batch 7 bidang Web Development di Infinite Learning Batam.",
+      syllabus: [
+        "Mengikuti program penuh Internship / Studi Independen Batch 7 Web Development (6 September – 31 Desember 2024).",
+        "Implementasi antarmuka web modern dengan React serta kolaborasi tim berbasis Git dan GitHub."
+      ],
+      tags: ["Web Development", "React", "Batch 7"]
+    },
+    {
+      id: "cert-msib-batch7",
+      category: "internship",
+      title: "Studi Independen Bersertifikat Angkatan 7",
+      issuer: "Kampus Merdeka × PT Kinema Systrans Multimedia",
+      issuedDate: "2024",
+      validUntil: "Program MSIB Vokasi Kemendikbudristek",
+      periodShort: "Angkatan 7 • 2024",
+      credentialId: "ID Kegiatan: 9412356",
+      image: "./img/certificates/cert-msib-batch7.webp",
+      imageWidth: 1400,
+      imageHeight: 780,
+      summary: "Sertifikat kepesertaan resmi Pelaksana Pusat Kampus Merdeka setelah menyelesaikan kewajiban Studi Independen Bersertifikat Angkatan 7.",
+      syllabus: [
+        "Peserta resmi program Studi Independen Bersertifikat Angkatan 7 (Kampus Merdeka / Vokasi).",
+        "Dilaksanakan di mitra industri PT Kinema Systrans Multimedia."
+      ],
+      tags: ["MSIB 7", "Kampus Merdeka", "Studi Independen"]
+    },
+    {
+      id: "cert-dilmil-magang",
+      category: "internship",
+      title: "Praktek Kerja Lapangan / Magang",
+      issuer: "Pengadilan Militer I-05 Pontianak",
+      issuedDate: "26 Juli 2024",
+      validUntil: "20 Mei — 26 Juli 2024",
+      periodShort: "Mei — Jul 2024",
+      credentialId: "03/KPM.W1 Mil05/HM2.1.4/VII/2024",
+      image: "./img/certificates/cert-dilmil-magang.webp",
+      imageWidth: 1210,
+      imageHeight: 885,
+      summary: "Menyelesaikan kegiatan Praktek Kerja Lapangan / Magang di Pengadilan Militer I-05 Pontianak selama periode Mei hingga Juli 2024.",
+      syllabus: [
+        "Melaksanakan PKL / Magang di lingkungan Pengadilan Militer I-05 Pontianak (20 Mei – 26 Juli 2024).",
+        "Pembangunan ulang website profil instansi serta sistem CMS admin menggunakan Laravel dan Blade.",
+        "Dukungan teknis pengolahan data dan pemeliharaan sistem di Divisi PTIP."
+      ],
+      tags: ["Magang / PKL", "Laravel", "Instansi"]
+    },
+    {
+      id: "cert-dicoding-web",
+      category: "dicoding",
+      title: "Belajar Dasar Pemrograman Web",
+      issuer: "Dicoding Indonesia",
+      issuedDate: "12 April 2021",
+      validUntil: "Berlaku hingga 12 April 2024",
+      periodShort: "12 Apr 2021",
+      credentialId: "QLZ98N5YEX5D",
+      image: "./img/certificates/cert-dicoding-web.webp",
+      imageWidth: 1400,
+      imageHeight: 990,
+      verifyUrl: "https://www.dicoding.com/certificates/QLZ98N5YEX5D",
+      summary: "Dasar-dasar pengembangan halaman web menggunakan HTML, CSS, struktur semantik, dan tata letak responsif.",
+      syllabus: [
+        "Kelulusan resmi kelas Belajar Dasar Pemrograman Web di Dicoding Academy.",
+        "Membangun fondasi HTML semantik, styling CSS, dan penyusunan layout halaman web."
+      ],
+      tags: ["HTML", "CSS", "Web Fundamental"]
+    }
   ]
 };
