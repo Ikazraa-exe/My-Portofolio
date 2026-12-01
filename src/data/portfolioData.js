@@ -87,8 +87,8 @@ export const portfolioData = {
       subtitle: "Daily Briefing Web, PWA & Floating Desktop Widget",
       period: "2026",
       image: "./img/project5.jpg",
-      description: "Aplikasi daily briefing & floating widget untuk memantau cuaca dua zona (Pontianak & Kubu Raya), kualitas udara (AQI), potensi pasang rob, kondisi lalu lintas, 12 live CCTV Dishub, serta berita lokal secara real-time.",
-      tags: ["JavaScript", "Tailwind CSS", "Node.js", "Electron", "PWA"],
+      description: "Aplikasi daily update & floating widget untuk memantau cuaca, kualitas udara, lalu lintas, live CCTV dari YouTube Dishub-ptk, dan berita lokal Pontianak – Kubu Raya. Proyek ini dibuat dan dikembangkan dengan bantuan AI Assistance.",
+      tags: ["JavaScript", "Tailwind CSS", "Node.js", "Electron", "PWA", "AI Assistance"],
       github: "https://github.com/Ikazraa-exe/bulevar",
       liveUrl: "https://bulevar.vercel.app"
     },
