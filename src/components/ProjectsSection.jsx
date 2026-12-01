@@ -95,8 +95,8 @@ export default function ProjectsSection() {
               </div>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              {webProjects.slice(2, 4).map((p) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+              {webProjects.slice(2).map((p) => (
                 <WebProjectCard key={p.id} project={p} />
               ))}
             </div>
@@ -240,18 +240,31 @@ function WebProjectCard({ project }) {
 
       <div className="pt-3 border-t border-[#cbe5f6] dark:border-brand-300/15 flex items-center justify-between gap-2">
         <span className="text-xs font-semibold text-[#5d5d5d] dark:text-slate-400">
-          Source Code
+          {project.liveUrl ? 'Deploy & Kode' : 'Source Code'}
         </span>
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-[#00a4f4] hover:bg-[#0084d4] text-white text-xs sm:text-sm font-bold transition-colors"
-        >
-          <GithubIcon className="w-4 h-4" />
-          <span>View Code</span>
-          <ExternalLink className="w-3.5 h-3.5" />
-        </a>
+        <div className="flex items-center gap-2 shrink-0">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] border border-[#b8e3fc] dark:border-brand-300/30 bg-[#f7fbfe] dark:bg-[#06111d] hover:border-[#00a4f4] text-[#0069ab] dark:text-brand-200 text-xs sm:text-sm font-bold transition-colors"
+            >
+              <span>Live Demo</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#00a4f4] shrink-0" />
+            </a>
+          )}
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-[#00a4f4] hover:bg-[#0084d4] text-white text-xs sm:text-sm font-bold transition-colors"
+          >
+            <GithubIcon className="w-4 h-4 shrink-0" />
+            <span>View Code</span>
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+          </a>
+        </div>
       </div>
     </div>
   );

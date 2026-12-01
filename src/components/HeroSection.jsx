@@ -3,7 +3,8 @@ import { ChevronRight, Star, Code2 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 export default function HeroSection() {
-  const { profile, contacts } = portfolioData;
+  const { profile, contacts, webProjects, figmaProjects } = portfolioData;
+  const totalProjects = webProjects.length + figmaProjects.length;
 
   const techLogos = ['Laravel', 'React', 'PHP', 'MySQL', 'Tailwind', 'Figma', 'AI Assistance'];
 
@@ -120,10 +121,10 @@ export default function HeroSection() {
                 </span>
               </div>
 
-              {/* Floating Card Top-Right: 7+ Projects */}
+              {/* Floating Card Top-Right: Total Projects */}
               <div className="hidden sm:block border-[1.5px] border-[#95ddff] dark:border-brand-300/40 rounded-[10px] p-3.5 bg-gradient-to-br from-[#f7fbfe] to-[#e4f3fc] dark:from-[#0e243d] dark:to-[#091829] shadow-soft-card absolute right-0 top-[90px] w-[190px]">
                 <div className="flex items-baseline gap-1">
-                  <span className="font-bold text-xl text-[#3d3d3d] dark:text-white">7</span>
+                  <span className="font-bold text-xl text-[#3d3d3d] dark:text-white">{totalProjects}</span>
                   <span className="font-extrabold text-xl text-[#00a4f4]">+</span>
                   <span className="text-xs font-semibold text-[#5d5d5d] dark:text-slate-300 ml-1">
                     Proyek

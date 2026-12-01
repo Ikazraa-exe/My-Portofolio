@@ -244,6 +244,7 @@ export async function buildAtsCvDoc() {
     drawBullet(proj.description);
     const metaParts = [`Stack: ${proj.tags.join(', ')}`];
     if (proj.award) metaParts.push(proj.award);
+    if (proj.liveUrl) metaParts.push(`Live: ${cleanDisplayUrl(proj.liveUrl)}`);
     if (proj.github) metaParts.push(`Source: ${cleanDisplayUrl(proj.github)}`);
     drawWrapped(metaParts.join(' | '), {
       x: marginX + 3.5,

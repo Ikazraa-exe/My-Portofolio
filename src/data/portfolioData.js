@@ -82,6 +82,17 @@ export const portfolioData = {
 
   webProjects: [
     {
+      id: "web-bulevar",
+      title: "Bulevar — Daily Update Pontianak & Kubu Raya",
+      subtitle: "Daily Briefing Web, PWA & Floating Desktop Widget",
+      period: "2026",
+      image: "./img/project5.jpg",
+      description: "Aplikasi daily briefing & floating widget untuk memantau cuaca dua zona (Pontianak & Kubu Raya), kualitas udara (AQI), potensi pasang rob, kondisi lalu lintas, 12 live CCTV Dishub, serta berita lokal secara real-time.",
+      tags: ["JavaScript", "Tailwind CSS", "Node.js", "Electron", "PWA"],
+      github: "https://github.com/Ikazraa-exe/bulevar",
+      liveUrl: "https://bulevar.vercel.app"
+    },
+    {
       id: "web-1",
       title: "Website Prodi Teknologi Informasi",
       subtitle: "Official Academic Study Program Portal",
