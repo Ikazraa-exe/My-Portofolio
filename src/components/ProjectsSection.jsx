@@ -8,6 +8,12 @@ export default function ProjectsSection() {
   const { webProjects, figmaProjects, experience, certificates } = portfolioData;
   const [activeTab, setActiveTab] = useState('all'); // 'all' | 'web' | 'figma'
 
+  const remainingWebProjects = webProjects.slice(2);
+  const remainingGridClass =
+    remainingWebProjects.length === 3
+      ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7'
+      : 'grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8';
+
   const stats = [
     { value: `${webProjects.length}+`, label: 'Proyek Web Development' },
     { value: `${figmaProjects.length}`, label: 'Eksplorasi UI/UX Figma' },
@@ -95,8 +101,8 @@ export default function ProjectsSection() {
               </div>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-              {webProjects.slice(2).map((p) => (
+            <div className={remainingGridClass}>
+              {remainingWebProjects.map((p) => (
                 <WebProjectCard key={p.id} project={p} />
               ))}
             </div>

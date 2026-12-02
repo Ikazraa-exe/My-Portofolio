@@ -82,6 +82,17 @@ export const portfolioData = {
 
   webProjects: [
     {
+      id: "web-belajar-dulu",
+      title: "Belajar Dulu — Simulasi Try Out CAT SKD CPNS 2026",
+      subtitle: "Web Simulasi CAT SKD (TWK, TIU, TKP) & Evaluasi Skor",
+      period: "2026",
+      image: "./img/project6.png",
+      description: "Platform simulasi Try Out CAT SKD CPNS 2026 (TWK, TIU, TKP) mengacu KepmenPANRB No. 674/2026 dengan soal acak tiap sesi, kisi-kisi & bedah soal interaktif, kontrol layar penuh, analisis kelemahan, serta laporan hasil PNG dan PDF.",
+      tags: ["HTML5", "CSS3", "JavaScript", "CAT Simulation", "PDF/PNG Report"],
+      github: "https://github.com/Ikazraa-exe/Belajar-dulu",
+      liveUrl: "https://belajar-dulu.vercel.app"
+    },
+    {
       id: "web-bulevar",
       title: "Bulevar — Daily Update Pontianak & Kubu Raya",
       subtitle: "Daily Briefing Web, PWA & Floating Desktop Widget",
