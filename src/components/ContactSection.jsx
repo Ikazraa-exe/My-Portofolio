@@ -5,14 +5,31 @@ import { portfolioData } from '../data/portfolioData';
 
 export default function ContactSection() {
   const { contacts, profile } = portfolioData;
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState('idle'); // 'idle' | 'copied' | 'error'
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState(null);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(contacts.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(contacts.email);
+      } else {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = contacts.email;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('error');
+    } finally {
+      setTimeout(() => setCopyStatus('idle'), 2500);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -76,12 +93,31 @@ export default function ContactSection() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="ml-1 p-1.5 rounded-lg bg-[#f7fbfe] dark:bg-[#06111d] border border-[#b6e6ff] dark:border-brand-300/25 text-[#0069ab] dark:text-brand-200 hover:border-[#00a4f4] transition-colors"
+              className="ml-1 px-2 py-1 rounded-lg bg-[#f7fbfe] dark:bg-[#06111d] border border-[#b6e6ff] dark:border-brand-300/25 text-[#0069ab] dark:text-brand-200 hover:border-[#00a4f4] inline-flex items-center gap-1.5 text-xs font-bold transition-colors touch-manipulation"
               aria-label="Salin alamat email"
               title="Salin Email"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+              {copyStatus === 'copied' ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span className="text-emerald-700 dark:text-emerald-400">Tersalin!</span>
+                </>
+              ) : copyStatus === 'error' ? (
+                <span className="text-rose-600 dark:text-rose-400">Gagal salin</span>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5" />
+                  <span>Salin</span>
+                </>
+              )}
             </button>
+            <span className="sr-only" aria-live="polite">
+              {copyStatus === 'copied'
+                ? 'Alamat email berhasil disalin.'
+                : copyStatus === 'error'
+                  ? 'Gagal menyalin alamat email.'
+                  : ''}
+            </span>
           </div>
 
           <a

@@ -38,13 +38,8 @@ export default function ExperienceSection() {
                     />
                   )}
 
-                  {/* Gradient Number Circle */}
-                  <div
-                    className="relative z-10 w-[52px] h-[52px] rounded-full shrink-0 flex items-center justify-center font-bold text-2xl text-white shadow-soft-card"
-                    style={{
-                      backgroundImage: 'linear-gradient(102deg, #7ad3ff 0%, #008fd8 88%)',
-                    }}
-                  >
+                  {/* Solid Number Circle */}
+                  <div className="relative z-10 w-[52px] h-[52px] rounded-full shrink-0 flex items-center justify-center font-bold text-2xl text-white bg-[#0084d4] shadow-soft-card">
                     {idx + 1}
                   </div>
 
@@ -54,7 +49,7 @@ export default function ExperienceSection() {
                       <h3 className="font-bold text-lg sm:text-xl text-[#3d3d3d] dark:text-white leading-snug">
                         {exp.role}
                       </h3>
-                      <span className="px-3 py-1 rounded-full bg-[#e2f2fc] dark:bg-[#0e243d] border border-[#b8e3fc] dark:border-brand-300/25 text-xs font-bold text-[#0069ab] dark:text-brand-300">
+                      <span className="font-mono text-xs font-bold tabular-nums text-[#0084d4] dark:text-brand-300">
                         {exp.period}
                       </span>
                     </div>
@@ -64,9 +59,10 @@ export default function ExperienceSection() {
                         {exp.company}
                       </span>
                       {exp.badge && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#00a4f4] text-white text-[11px] font-bold">
-                          <Award className="w-3 h-3" />
-                          {exp.badge}
+                        <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#0069ab] dark:text-brand-200">
+                          <span aria-hidden="true" className="text-[#00a4f4]/60">·</span>
+                          <Award className="w-3.5 h-3.5 text-[#00a4f4]" />
+                          <span>{exp.badge}</span>
                         </span>
                       )}
                     </div>
@@ -83,16 +79,16 @@ export default function ExperienceSection() {
                       ))}
                     </ul>
 
-                    <div className="flex flex-wrap gap-1.5 pt-1">
+                    <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2">
                       {exp.skills.map((skill) => (
-                        <span
+                        <li
                           key={skill}
-                          className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#f7fbfe] dark:bg-[#0d2035] border border-[#cde5f5] dark:border-brand-300/20 text-[#4f4f4f] dark:text-slate-300"
+                          className="border-l-2 border-[#00a4f4] dark:border-brand-400 pl-2 text-xs font-bold leading-none py-0.5 text-[#1e3a52] dark:text-slate-200"
                         >
                           {skill}
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 </div>
               );

@@ -6,7 +6,6 @@ import {
   X,
   Calendar,
   Hash,
-  Clock,
   CheckCircle2,
   Building2,
 } from 'lucide-react';
@@ -186,12 +185,12 @@ export default function CertificatesSection() {
                       {cert.issuer}
                     </p>
                     {cert.badge ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#00a4f4] text-white text-[11px] font-bold">
-                        <Award className="w-3 h-3" />
+                      <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#0084d4] dark:text-brand-300">
+                        <Award className="w-3.5 h-3.5 text-[#00a4f4]" />
                         <span>{cert.badge}</span>
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded-md bg-[#e2f2fc] dark:bg-[#06111d] text-[#0069ab] dark:text-brand-200 text-[11px] font-mono font-bold border border-[#b6e6ff] dark:border-brand-300/25">
+                      <span className="font-mono text-xs font-bold tabular-nums text-[#0069ab] dark:text-brand-200">
                         {cert.periodShort}
                       </span>
                     )}
@@ -204,17 +203,17 @@ export default function CertificatesSection() {
                   </p>
                 </div>
 
-                {/* Compact Skill / Topic Tags */}
-                <div className="flex flex-wrap gap-1.5">
+                {/* Editorial Left-Accent Skill / Topic List */}
+                <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-0.5">
                   {cert.tags.map((tag) => (
-                    <span
+                    <li
                       key={tag}
-                      className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#e2f2fc] dark:bg-[#06111d] border border-[#b6e6ff] dark:border-brand-300/20 text-[#0069ab] dark:text-brand-200"
+                      className="border-l-2 border-[#00a4f4] dark:border-brand-400 pl-2 font-mono text-xs font-bold leading-none py-0.5 text-[#1e3a52] dark:text-slate-200"
                     >
                       {tag}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
               {/* Action Row (Single-line button + Right-aligned caption) */}
@@ -254,7 +253,7 @@ export default function CertificatesSection() {
         ref={dialogRef}
         closedby="any"
         aria-labelledby={modalTitleId}
-        className="p-0 m-auto bg-transparent border-0 max-w-3xl w-[calc(100%-1.5rem)] sm:w-[calc(100%-3rem)] max-h-[90dvh] rounded-[24px] shadow-2xl"
+        className="no-scrollbar overflow-y-auto p-0 m-auto bg-transparent border-0 max-w-3xl w-[calc(100%-1.5rem)] sm:w-[calc(100%-3rem)] max-h-[90dvh] rounded-[24px] shadow-2xl"
       >
         {selectedCert && (
           <div className="card-medical rounded-[24px] p-5 sm:p-7 space-y-5 text-[#3d3d3d] dark:text-[#eff9ff] bg-[#eff6fb] dark:bg-[#091829]">
@@ -265,12 +264,12 @@ export default function CertificatesSection() {
                   <Building2 className="w-3.5 h-3.5 shrink-0" />
                   <span>{selectedCert.issuer}</span>
                 </div>
-                <h1
+                <h2
                   id={modalTitleId}
                   className="font-bold text-lg sm:text-2xl text-[#0069ab] dark:text-white leading-snug"
                 >
                   {selectedCert.title}
-                </h1>
+                </h2>
               </div>
 
               <button
@@ -301,22 +300,22 @@ export default function CertificatesSection() {
                 {selectedCert.summary}
               </p>
               {selectedCert.tags?.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
+                <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-0.5">
                   {selectedCert.tags.map((tag) => (
-                    <span
+                    <li
                       key={tag}
-                      className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#e2f2fc] dark:bg-[#06111d] border border-[#b6e6ff] dark:border-brand-300/20 text-[#0069ab] dark:text-brand-200"
+                      className="border-l-2 border-[#00a4f4] dark:border-brand-400 pl-2 font-mono text-xs font-bold leading-none py-0.5 text-[#1e3a52] dark:text-slate-200"
                     >
                       {tag}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               )}
             </div>
 
             {/* Structured Credential Info Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-3 rounded-xl bg-[#e4f3fc] dark:bg-[#06111d]/80 border border-[#b6e6ff] dark:border-brand-300/20 space-y-0.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="p-3.5 rounded-xl bg-[#e4f3fc] dark:bg-[#06111d]/80 border border-[#b6e6ff] dark:border-brand-300/20 space-y-0.5">
                 <div className="flex items-center gap-1.5 font-bold text-[#0084d4] dark:text-brand-300">
                   <Calendar className="w-3.5 h-3.5" />
                   <span>Tanggal / Periode</span>
@@ -329,7 +328,7 @@ export default function CertificatesSection() {
                 </p>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#e4f3fc] dark:bg-[#06111d]/80 border border-[#b6e6ff] dark:border-brand-300/20 space-y-0.5">
+              <div className="p-3.5 rounded-xl bg-[#e4f3fc] dark:bg-[#06111d]/80 border border-[#b6e6ff] dark:border-brand-300/20 space-y-0.5">
                 <div className="flex items-center gap-1.5 font-bold text-[#0084d4] dark:text-brand-300">
                   <Hash className="w-3.5 h-3.5" />
                   <span>Nomor / ID Sertifikat</span>
@@ -338,27 +337,14 @@ export default function CertificatesSection() {
                   {selectedCert.credentialId}
                 </p>
               </div>
-
-              <div className="p-3 rounded-xl bg-[#e4f3fc] dark:bg-[#06111d]/80 border border-[#b6e6ff] dark:border-brand-300/20 space-y-0.5">
-                <div className="flex items-center gap-1.5 font-bold text-[#0084d4] dark:text-brand-300">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>{selectedCert.duration ? 'Total Jam Belajar' : 'Kategori'}</span>
-                </div>
-                <p className="font-semibold text-[#3d3d3d] dark:text-slate-200">
-                  {selectedCert.duration ||
-                    (selectedCert.category === 'dicoding'
-                      ? 'Sertifikasi Kelas'
-                      : 'Magang & MSIB')}
-                </p>
-              </div>
             </div>
 
             {/* Syllabus / Highlights */}
             {selectedCert.syllabus?.length > 0 && (
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-[#0069ab] dark:text-brand-300">
+                <h3 className="text-sm font-bold text-[#0069ab] dark:text-brand-300">
                   Materi &amp; Pencapaian Utama
-                </h2>
+                </h3>
                 <ul className="space-y-1.5">
                   {selectedCert.syllabus.map((item, idx) => (
                     <li

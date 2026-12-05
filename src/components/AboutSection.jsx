@@ -69,7 +69,7 @@ export default function AboutSection() {
                       </p>
                     </div>
                   </div>
-                  <span className="self-start sm:self-center shrink-0 px-3 py-1 rounded-full bg-[#00a4f4] text-white text-xs font-bold whitespace-nowrap">
+                  <span className="self-start sm:self-center shrink-0 font-display font-extrabold text-base sm:text-lg tabular-nums text-[#0084d4] dark:text-brand-300 whitespace-nowrap">
                     {edu.honor}
                   </span>
                 </div>

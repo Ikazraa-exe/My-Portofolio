@@ -1,95 +1,83 @@
 import React from 'react';
 import { Code2, Palette, FileSpreadsheet, ShieldCheck, Sparkles } from 'lucide-react';
+import { portfolioData } from '../data/portfolioData';
 
-// Brand colors for each skill tag on hover
-const SKILL_HOVER_STYLES = {
-  "PHP": "hover:bg-[#777BB4] hover:text-white hover:border-[#4F5B93]",
-  "Laravel": "hover:bg-[#FF2D20] hover:text-white hover:border-[#E02417]",
-  "MySQL": "hover:bg-[#00758F] hover:text-white hover:border-[#005B6F]",
-  "JavaScript": "hover:bg-[#F7DF1E] hover:text-slate-950 hover:border-[#CA8A04]",
-  "React": "hover:bg-[#61DAFB] hover:text-slate-950 hover:border-[#0096C7]",
-  "Blade": "hover:bg-[#F05340] hover:text-white hover:border-[#D03825]",
-  "HTML5": "hover:bg-[#E34F26] hover:text-white hover:border-[#C0392B]",
-  "CSS3": "hover:bg-[#1572B6] hover:text-white hover:border-[#0F568A]",
-  "Bootstrap": "hover:bg-[#7952B3] hover:text-white hover:border-[#563D7C]",
-  "Tailwind CSS": "hover:bg-[#38BDF8] hover:text-slate-950 hover:border-[#0284C7]",
-  "Figma": "hover:bg-[#A259FF] hover:text-white hover:border-[#7B2CBF]",
-  "Wireframing": "hover:bg-slate-700 hover:text-white hover:border-slate-900",
-  "Interactive Prototyping": "hover:bg-violet-600 hover:text-white hover:border-violet-800",
-  "UI Design": "hover:bg-pink-500 hover:text-white hover:border-pink-700",
-  "Design System": "hover:bg-indigo-600 hover:text-white hover:border-indigo-800",
-  "User Flow": "hover:bg-amber-500 hover:text-slate-950 hover:border-amber-700",
-  "Microsoft Excel": "hover:bg-[#107C41] hover:text-white hover:border-[#0C5E31]",
-  "Google Sheets": "hover:bg-[#0F9D58] hover:text-white hover:border-[#0B8043]",
-  "Data Entry": "hover:bg-cyan-600 hover:text-white hover:border-cyan-800",
-  "Reporting PDF": "hover:bg-rose-600 hover:text-white hover:border-rose-800",
-  "IT Support": "hover:bg-blue-600 hover:text-white hover:border-blue-800",
-  "Troubleshooting": "hover:bg-orange-600 hover:text-white hover:border-orange-800",
-  "Git": "hover:bg-[#F05032] hover:text-white hover:border-[#C83E25]",
-  "GitHub": "hover:bg-[#24292F] hover:text-white hover:border-black",
-  "Responsive UI": "hover:bg-[#0084d4] hover:text-white hover:border-[#0069ab]",
-  "CMS Admin": "hover:bg-[#0069ab] hover:text-white hover:border-[#042f4d]",
-  "AI Assistance": "hover:bg-[#0084d4] hover:text-white hover:border-[#0069ab]",
-  "Spec-Driven Dev": "hover:bg-indigo-600 hover:text-white hover:border-indigo-800",
-  "Prompt Engineering": "hover:bg-teal-600 hover:text-white hover:border-teal-800",
-  "AWS Cloud": "hover:bg-[#FF9900] hover:text-slate-950 hover:border-[#C77700]",
-  "Gen AI": "hover:bg-purple-600 hover:text-white hover:border-purple-800",
+// UI presentation mapping keyed by portfolioData.skillsData[].id
+const SERVICE_UI_META = {
+  'web-dev': { icon: Code2, row: 'top', spanClass: 'lg:col-span-7' },
+  'ui-ux': { icon: Palette, row: 'top', spanClass: 'lg:col-span-5' },
+  'data-entry': { icon: FileSpreadsheet, row: 'bottom', spanClass: '' },
+  'it-support': { icon: ShieldCheck, row: 'bottom', spanClass: '' },
+  'ai-workflow': { icon: Sparkles, row: 'bottom', spanClass: '' },
+};
+
+// Brand left-accent bar + hover text colors for each skill (editorial style, no pill wrappers)
+const SKILL_ACCENT_STYLES = {
+  "PHP": "border-[#777BB4] hover:text-[#777BB4] dark:hover:text-[#a5a9e3]",
+  "Laravel": "border-[#FF2D20] hover:text-[#FF2D20] dark:hover:text-[#ff6b61]",
+  "MySQL": "border-[#00758F] hover:text-[#00758F] dark:hover:text-[#4cc9e0]",
+  "JavaScript": "border-[#eab308] hover:text-[#a16207] dark:hover:text-[#F7DF1E]",
+  "React": "border-[#0096C7] hover:text-[#0096C7] dark:hover:text-[#61DAFB]",
+  "Python": "border-[#3776AB] hover:text-[#3776AB] dark:hover:text-[#ffd43b]",
+  "Blade": "border-[#F05340] hover:text-[#F05340] dark:hover:text-[#ff8373]",
+  "HTML5": "border-[#E34F26] hover:text-[#E34F26] dark:hover:text-[#ff7c57]",
+  "CSS3": "border-[#1572B6] hover:text-[#1572B6] dark:hover:text-[#5cb6ff]",
+  "Bootstrap": "border-[#7952B3] hover:text-[#7952B3] dark:hover:text-[#b794f4]",
+  "Tailwind CSS": "border-[#0284C7] hover:text-[#0284C7] dark:hover:text-[#38BDF8]",
+  "Figma": "border-[#A259FF] hover:text-[#A259FF] dark:hover:text-[#c79bff]",
+  "Wireframing": "border-slate-500 hover:text-slate-900 dark:hover:text-white",
+  "Interactive Prototyping": "border-violet-500 hover:text-violet-600 dark:hover:text-violet-300",
+  "UI Design": "border-pink-500 hover:text-pink-600 dark:hover:text-pink-300",
+  "Design System": "border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-300",
+  "User Flow": "border-amber-500 hover:text-amber-600 dark:hover:text-amber-300",
+  "Microsoft Excel": "border-[#107C41] hover:text-[#107C41] dark:hover:text-[#4ade80]",
+  "Google Sheets": "border-[#0F9D58] hover:text-[#0F9D58] dark:hover:text-[#4ade80]",
+  "Data Entry": "border-cyan-600 hover:text-cyan-700 dark:hover:text-cyan-300",
+  "Reporting PDF": "border-rose-500 hover:text-rose-600 dark:hover:text-rose-300",
+  "IT Support": "border-blue-500 hover:text-blue-600 dark:hover:text-blue-300",
+  "Troubleshooting": "border-orange-500 hover:text-orange-600 dark:hover:text-orange-300",
+  "Git": "border-[#F05032] hover:text-[#F05032] dark:hover:text-[#ff7e66]",
+  "GitHub": "border-slate-700 dark:border-slate-400 hover:text-slate-950 dark:hover:text-white",
+  "Responsive UI": "border-[#0084d4] hover:text-[#0084d4] dark:hover:text-brand-300",
+  "CMS Admin": "border-[#0069ab] hover:text-[#0069ab] dark:hover:text-brand-300",
+  "AI Assistance": "border-[#0084d4] hover:text-[#0084d4] dark:hover:text-brand-300",
+  "Spec-Driven Dev": "border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-300",
+  "Prompt Engineering": "border-teal-500 hover:text-teal-600 dark:hover:text-teal-300",
+  "AWS Cloud": "border-[#FF9900] hover:text-[#C77700] dark:hover:text-[#FF9900]",
+  "Gen AI": "border-purple-500 hover:text-purple-600 dark:hover:text-purple-300",
 };
 
 export default function ServicesSkillsSection() {
-  const topServices = [
-    {
-      title: 'Web Development',
-      icon: Code2,
-      spanClass: 'lg:col-span-7',
-      desc: 'Membangun website profil instansi, sistem administrasi berbasis CMS, hingga aplikasi web full stack yang aman, responsif, dan terstruktur dengan baik.',
-      tags: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'React', 'Blade', 'HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS', 'Responsive UI'],
-    },
-    {
-      title: 'UI/UX Design',
-      icon: Palette,
-      spanClass: 'lg:col-span-5',
-      desc: 'Merancang wireframe, alur pengguna, color palette, hingga prototipe interaktif di Figma sesuai kebutuhan klien.',
-      tags: ['Figma', 'Wireframing', 'Interactive Prototyping', 'UI Design', 'Design System', 'User Flow'],
-    },
-  ];
+  const services = portfolioData.skillsData.map((item) => {
+    const meta = SERVICE_UI_META[item.id] || { icon: Code2, row: 'bottom', spanClass: '' };
+    return {
+      ...item,
+      title: item.category,
+      desc: item.description,
+      icon: meta.icon,
+      row: meta.row,
+      spanClass: meta.spanClass,
+    };
+  });
 
-  const bottomServices = [
-    {
-      title: 'Data Entry & Reporting',
-      icon: FileSpreadsheet,
-      desc: 'Pengelolaan, validasi data terstruktur pada Excel & Google Sheets, serta penyusunan laporan siap cetak (PDF).',
-      tags: ['Microsoft Excel', 'Google Sheets', 'Data Entry', 'Reporting PDF'],
-    },
-    {
-      title: 'IT Support & Systems',
-      icon: ShieldCheck,
-      desc: 'Dukungan teknis operasional harian, pengelolaan konten web instansi, serta troubleshooting perangkat lunak.',
-      tags: ['IT Support', 'Troubleshooting', 'CMS Admin'],
-    },
-    {
-      title: 'AI Assistance & Workflow',
-      icon: Sparkles,
-      desc: 'Terbiasa menggunakan AI Assistance untuk membantu proses coding—mulai dari penyusunan spesifikasi (Spec-Driven Development), eksplorasi solusi, hingga review kode—bersama alur kolaborasi Git & GitHub.',
-      tags: ['AI Assistance', 'Spec-Driven Dev', 'Prompt Engineering', 'AWS Cloud', 'Gen AI', 'Git', 'GitHub'],
-    },
-  ];
+  const topServices = services.filter((svc) => svc.row === 'top');
+  const bottomServices = services.filter((svc) => svc.row !== 'top');
 
-  const renderChips = (tags) => (
-    <div className="flex flex-wrap gap-2 pt-3 mt-auto">
+  const renderSkillList = (tags) => (
+    <ul className="flex flex-wrap items-center gap-x-4 gap-y-2.5 pt-4 mt-auto border-t border-[#cbe5f6]/80 dark:border-brand-300/15">
       {tags.map((tag) => {
-        const brandHover =
-          SKILL_HOVER_STYLES[tag] || 'hover:bg-[#00a4f4] hover:text-white hover:border-[#0084d4]';
+        const brandAccent =
+          SKILL_ACCENT_STYLES[tag] || 'border-[#0084d4] hover:text-[#0084d4] dark:hover:text-brand-300';
         return (
-          <span
+          <li
             key={tag}
-            className={`px-3 py-1 rounded-full text-xs font-semibold bg-[#e2f2fc] dark:bg-[#06111d] border border-[#b6e6ff] dark:border-brand-300/25 text-[#0069ab] dark:text-brand-200 transition-all duration-150 cursor-default select-none ${brandHover}`}
+            className={`border-l-2 pl-2 text-xs sm:text-[13px] font-bold leading-none py-0.5 text-[#1e3a52] dark:text-slate-200 transition-colors duration-150 cursor-default select-none ${brandAccent}`}
           >
             {tag}
-          </span>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 
   return (
@@ -144,7 +132,7 @@ export default function ServicesSkillsSection() {
                   <p className="text-sm font-medium text-[#5d5d5d] dark:text-slate-300 leading-relaxed mb-4">
                     {svc.desc}
                   </p>
-                  {renderChips(svc.tags)}
+                  {renderSkillList(svc.tags)}
                 </div>
               );
             })}
@@ -168,7 +156,7 @@ export default function ServicesSkillsSection() {
                   <p className="text-sm font-medium text-[#5d5d5d] dark:text-slate-300 leading-relaxed mb-4">
                     {svc.desc}
                   </p>
-                  {renderChips(svc.tags)}
+                  {renderSkillList(svc.tags)}
                 </div>
               );
             })}

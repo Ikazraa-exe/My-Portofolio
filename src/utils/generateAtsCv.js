@@ -170,8 +170,10 @@ export async function buildAtsCvDoc() {
     `Email: ${contacts.email}`,
     `GitHub: ${cleanDisplayUrl(contacts.github)}`,
     `LinkedIn: ${cleanDisplayUrl(contacts.linkedin)}`,
-    'Portfolio: ikazraa-exe.github.io/My-Portofolio',
-  ].join(' | ');
+    contacts.portfolio ? `Portfolio: ${cleanDisplayUrl(contacts.portfolio)}` : null,
+  ]
+    .filter(Boolean)
+    .join(' | ');
 
   drawWrapped(contactItems, {
     fontSize: 8.8,
@@ -180,15 +182,15 @@ export async function buildAtsCvDoc() {
     lineHeight: 4.2,
   });
 
-  // 2. Professional Summary
-  drawSectionHeading('Professional Summary');
+  // 2. Ringkasan Profil
+  drawSectionHeading('Ringkasan Profil');
   drawWrapped(profile.summary, {
     fontSize: 9.3,
     lineHeight: 4.3,
   });
 
-  // 3. Education
-  drawSectionHeading('Education');
+  // 3. Pendidikan
+  drawSectionHeading('Pendidikan');
   for (const edu of education) {
     drawEntryHeader(`${edu.degree} - ${edu.institution}`, edu.period);
     drawWrapped(`${edu.honor} | ${edu.description}`, {
@@ -199,8 +201,8 @@ export async function buildAtsCvDoc() {
     y += 1;
   }
 
-  // 4. Work & Internship Experience
-  drawSectionHeading('Work & Internship Experience');
+  // 4. Pengalaman Kerja & Magang
+  drawSectionHeading('Pengalaman Kerja & Magang');
   for (const exp of experience) {
     drawEntryHeader(exp.role, exp.period);
     const subline = exp.badge ? `${exp.company} | ${exp.badge}` : exp.company;
@@ -214,7 +216,7 @@ export async function buildAtsCvDoc() {
       drawBullet(item);
     }
     if (exp.skills?.length) {
-      drawWrapped(`Skills: ${exp.skills.join(', ')}`, {
+      drawWrapped(`Keahlian: ${exp.skills.join(', ')}`, {
         x: marginX + 3.5,
         maxWidth: contentWidth - 3.5,
         fontSize: 8.8,
@@ -226,8 +228,8 @@ export async function buildAtsCvDoc() {
     y += 2;
   }
 
-  // 5. Technical Skills
-  drawSectionHeading('Technical Skills');
+  // 5. Keahlian Teknis
+  drawSectionHeading('Keahlian Teknis');
   for (const group of skillsData) {
     drawWrapped(`${group.category}: ${group.tags.join(', ')}`, {
       fontSize: 9.2,
@@ -236,16 +238,16 @@ export async function buildAtsCvDoc() {
     y += 0.5;
   }
 
-  // 6. Selected Projects
-  drawSectionHeading('Selected Projects', 36);
+  // 6. Proyek Pilihan
+  drawSectionHeading('Proyek Pilihan', 36);
   for (const proj of webProjects) {
     ensureSpace(24);
     drawEntryHeader(`${proj.title} (${proj.subtitle})`, proj.period, 9.6);
     drawBullet(proj.description);
-    const metaParts = [`Stack: ${proj.tags.join(', ')}`];
+    const metaParts = [`Teknologi: ${proj.tags.join(', ')}`];
     if (proj.award) metaParts.push(proj.award);
-    if (proj.liveUrl) metaParts.push(`Live: ${cleanDisplayUrl(proj.liveUrl)}`);
-    if (proj.github) metaParts.push(`Source: ${cleanDisplayUrl(proj.github)}`);
+    if (proj.liveUrl) metaParts.push(`Demo: ${cleanDisplayUrl(proj.liveUrl)}`);
+    if (proj.github) metaParts.push(`Kode: ${cleanDisplayUrl(proj.github)}`);
     drawWrapped(metaParts.join(' | '), {
       x: marginX + 3.5,
       maxWidth: contentWidth - 3.5,
@@ -257,7 +259,7 @@ export async function buildAtsCvDoc() {
     y += 1.5;
   }
 
-  drawWrapped('UI/UX Design Explorations (Figma):', {
+  drawWrapped('Eksplorasi Desain UI/UX (Figma):', {
     fontSize: 9.4,
     fontStyle: 'bold',
     color: [15, 23, 42],
@@ -267,8 +269,8 @@ export async function buildAtsCvDoc() {
     drawBullet(`${fig.title} (${fig.subtitle}) - ${fig.description} [${fig.tags.join(', ')}]`);
   }
 
-  // 7. Certifications & Licenses
-  drawSectionHeading('Certifications & Licenses');
+  // 7. Sertifikasi & Lisensi
+  drawSectionHeading('Sertifikasi & Lisensi');
   for (const cert of certificates) {
     const credLabel = /^ID\b/i.test(cert.credentialId)
       ? cert.credentialId
@@ -277,8 +279,7 @@ export async function buildAtsCvDoc() {
       `${cert.title} - ${cert.issuer} (${cert.issuedDate})`,
       credLabel,
     ];
-    if (cert.duration) parts.push(cert.duration);
-    if (cert.verifyUrl) parts.push(`Verify: ${cleanDisplayUrl(cert.verifyUrl)}`);
+    if (cert.verifyUrl) parts.push(`Verifikasi: ${cleanDisplayUrl(cert.verifyUrl)}`);
     drawBullet(parts.join(' | '));
   }
 
@@ -290,7 +291,7 @@ export async function buildAtsCvDoc() {
     doc.setFontSize(8);
     doc.setTextColor(100, 116, 139);
     doc.text(
-      `CV - ${sanitizePdfText(profile.fullName)} | Page ${p} of ${totalPages}`,
+      `CV - ${sanitizePdfText(profile.fullName)} | Halaman ${p} dari ${totalPages}`,
       pageWidth / 2,
       pageHeight - 8,
       { align: 'center' }
@@ -298,7 +299,58 @@ export async function buildAtsCvDoc() {
   }
 
   const safeFileName = `CV-${sanitizePdfText(profile.fullName).replace(/\s+/g, '-')}.pdf`;
+  doc.setProperties({
+    title: safeFileName,
+    subject: 'Curriculum Vitae',
+    author: sanitizePdfText(profile.fullName),
+  });
   return { doc, fileName: safeFileName };
+}
+
+/**
+ * Generate and open a PDF preview in a new browser tab (using Chrome/browser native
+ * PDF viewer so the user can inspect before downloading). Falls back to direct
+ * download if popups are blocked.
+ */
+export async function previewAtsCv() {
+  const previewWindow = window.open('', '_blank');
+  if (previewWindow) {
+    previewWindow.opener = null;
+    try {
+      previewWindow.document.title = 'Menyiapkan Pratinjau CV...';
+    } catch {
+      // Ignore cross-origin or browser-restricted document access
+    }
+  }
+
+  try {
+    const { doc, fileName } = await buildAtsCvDoc();
+    const pdfBlob = doc.output('blob');
+    const blobUrl = URL.createObjectURL(pdfBlob);
+
+    if (previewWindow && !previewWindow.closed) {
+      previewWindow.location.replace(blobUrl);
+    } else {
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    setTimeout(() => {
+      URL.revokeObjectURL(blobUrl);
+    }, 300_000);
+
+    return fileName;
+  } catch (error) {
+    if (previewWindow && !previewWindow.closed) {
+      previewWindow.close();
+    }
+    throw error;
+  }
 }
 
 /**
